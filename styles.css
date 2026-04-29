@@ -86,11 +86,28 @@ body {
 }
 
 .logo-mark {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-text {
     font-family: var(--font-display);
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 700;
     color: var(--color-text);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.1em;
+    line-height: 1;
+}
+
+.logo-subtitle {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 2px;
 }
 
 .nav {
@@ -112,6 +129,48 @@ body {
 .header-actions {
     display: flex;
     gap: var(--space-sm);
+    align-items: center;
+}
+
+/* Language Switcher */
+.lang-switcher {
+    display: flex;
+    gap: 4px;
+    background: var(--color-surface);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    margin-right: var(--space-sm);
+}
+
+.lang-btn {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+}
+
+.lang-btn:hover {
+    color: var(--color-text);
+}
+
+.lang-btn.active {
+    background: var(--color-accent);
+    color: white;
+}
+
+/* Mobile Language Switcher */
+.mobile-lang-switcher {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    margin-top: var(--space-xl);
 }
 
 /* Buttons */

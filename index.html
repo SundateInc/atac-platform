@@ -7,114 +7,150 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body>
     <!-- Header -->
     <header class="header">
         <div class="header-container">
             <a href="#" class="logo">
-                <span class="logo-mark">ATAC</span>
+                <div class="logo-mark">
+                    <span class="logo-text">ATAC</span>
+                    <span class="logo-subtitle">Agents Traders and Commissions</span>
+                </div>
             </a>
             <nav class="nav">
-                <a href="#how-it-works" class="nav-link">Как работает</a>
-                <a href="#for-sellers" class="nav-link">Продавцам</a>
-                <a href="#for-buyers" class="nav-link">Покупателям</a>
-                <a href="#deals" class="nav-link">Сделки</a>
+                <a href="#how-it-works" class="nav-link" data-i18n="nav.howItWorks">Как работает</a>
+                <a href="#for-sellers" class="nav-link" data-i18n="nav.forSellers">Продавцам</a>
+                <a href="#for-buyers" class="nav-link" data-i18n="nav.forBuyers">Покупателям</a>
+                <a href="#deals" class="nav-link" data-i18n="nav.deals">Сделки</a>
             </nav>
             <div class="header-actions">
-                <button class="btn btn-ghost">Войти</button>
-                <button class="btn btn-primary">Начать сделку</button>
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="ru">RU</button>
+                    <button class="lang-btn" data-lang="uk">UA</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <button class="btn btn-ghost" data-i18n="nav.login">Войти</button>
+                <button class="btn btn-primary" data-i18n="nav.startDeal">Начать сделку</button>
             </div>
+            <button class="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </header>
 
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <nav class="mobile-nav">
+            <a href="#how-it-works" class="mobile-nav-link" data-i18n="nav.howItWorks">Как работает</a>
+            <a href="#for-sellers" class="mobile-nav-link" data-i18n="nav.forSellers">Продавцам</a>
+            <a href="#for-buyers" class="mobile-nav-link" data-i18n="nav.forBuyers">Покупателям</a>
+            <a href="#deals" class="mobile-nav-link" data-i18n="nav.deals">Сделки</a>
+        </nav>
+        <div class="mobile-lang-switcher">
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="uk">UA</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+    </div>
+
     <!-- Hero -->
     <section class="hero">
+        <div class="hero-bg-animation">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
         <div class="hero-container">
-            <div class="hero-content">
+            <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
                 <div class="hero-badge">
                     <span class="badge-indicator"></span>
-                    Промышленная торговля
+                    <span data-i18n="hero.badge">Промышленная торговля</span>
                 </div>
                 <h1 class="hero-title">
-                    ATAC находит<br>
-                    <span class="text-accent">покупателей</span> для вашего<br>
-                    товара
+                    <span data-i18n="hero.title1">ATAC находит</span><br>
+                    <span class="text-accent" data-i18n="hero.titleHighlight">покупателей</span> <span data-i18n="hero.title2">для вашего товара</span>
                 </h1>
-                <p class="hero-description">
-                    Мы работаем как агент, трейдер и комиссионер. Выставляете товар — 
-                    мы находим покупателя. Ищете товар — мы находим поставщика.
+                <p class="hero-description" data-i18n="hero.description">
+                    Мы работаем как агент, трейдер и комиссионер. Выставляете товар — мы находим покупателя. Ищете товар — мы находим поставщика.
                 </p>
                 <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-value">₴2.4B+</span>
-                        <span class="stat-label">Оборот сделок</span>
+                    <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                        <span class="stat-value counter" data-target="2.4" data-prefix="₴" data-suffix="B+">₴0</span>
+                        <span class="stat-label" data-i18n="hero.statTurnover">Оборот сделок</span>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-value">340+</span>
-                        <span class="stat-label">Активных контрактов</span>
+                    <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                        <span class="stat-value counter" data-target="340" data-suffix="+">0</span>
+                        <span class="stat-label" data-i18n="hero.statContracts">Активных контрактов</span>
                     </div>
-                    <div class="stat-item">
-                        <span class="stat-value">48ч</span>
-                        <span class="stat-label">Среднее время сделки</span>
+                    <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                        <span class="stat-value">48<span class="unit">ч</span></span>
+                        <span class="stat-label" data-i18n="hero.statTime">Среднее время сделки</span>
                     </div>
                 </div>
                 <div class="hero-cta">
-                    <button class="btn btn-large btn-primary">
+                    <button class="btn btn-large btn-primary pulse-animation" data-i18n="hero.ctaOffer">
                         Разместить предложение
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4.167 10h11.666m0 0L10 4.167M15.833 10L10 15.833" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </button>
-                    <button class="btn btn-large btn-secondary">
-                        Найти товар
-                    </button>
+                    <button class="btn btn-large btn-secondary" data-i18n="hero.ctaFind">Найти товар</button>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="dashboard-card">
+            <div class="hero-visual" data-aos="fade-left" data-aos-duration="1000">
+                <div class="dashboard-card floating">
                     <div class="card-header">
-                        <span class="card-status status-active">Активная сделка</span>
+                        <span class="card-status status-active">
+                            <span class="status-pulse"></span>
+                            <span data-i18n="dashboard.activeDeal">Активная сделка</span>
+                        </span>
                         <span class="card-id">#AT-2026-0442</span>
                     </div>
                     <div class="card-body">
                         <div class="deal-item">
-                            <span class="deal-label">Товар</span>
+                            <span class="deal-label" data-i18n="dashboard.product">Товар</span>
                             <span class="deal-value">Пшеница 3 класс, 500т</span>
                         </div>
                         <div class="deal-row">
                             <div class="deal-item">
-                                <span class="deal-label">Продавец</span>
+                                <span class="deal-label" data-i18n="dashboard.seller">Продавец</span>
                                 <span class="deal-value">АгроХолдинг Восток</span>
                             </div>
                             <div class="deal-item">
-                                <span class="deal-label">Покупатель</span>
+                                <span class="deal-label" data-i18n="dashboard.buyer">Покупатель</span>
                                 <span class="deal-value">Элеваторы Юг</span>
                             </div>
                         </div>
                         <div class="deal-progress">
                             <div class="progress-bar">
-                                <div class="progress-fill" style="width: 75%"></div>
+                                <div class="progress-fill" style="width: 0%"></div>
                             </div>
-                            <span class="progress-text">Этап: Доставка</span>
+                            <span class="progress-text"><span data-i18n="dashboard.stage">Этап</span>: Доставка</span>
                         </div>
                     </div>
                     <div class="card-footer">
                         <span class="deal-amount">₴14,250,000</span>
-                        <span class="deal-commission">Комиссия ATAC: 2.5%</span>
+                        <span class="deal-commission"><span data-i18n="dashboard.commission">Комиссия ATAC</span>: 2.5%</span>
                     </div>
                 </div>
-                <div class="floating-card card-buyer">
+                <div class="floating-card card-buyer" data-aos="zoom-in" data-aos-delay="500">
                     <div class="card-icon">📋</div>
                     <div class="card-info">
-                        <span class="card-title">Новая заявка</span>
-                        <span class="card-subtitle">Ищу: Соевый шрот, 200т</span>
+                        <span class="card-title" data-i18n="dashboard.newRequest">Новая заявка</span>
+                        <span class="card-subtitle"><span data-i18n="dashboard.lookingFor">Ищу</span>: Соевый шрот, 200т</span>
                     </div>
                 </div>
-                <div class="floating-card card-seller">
+                <div class="floating-card card-seller" data-aos="zoom-in" data-aos-delay="700">
                     <div class="card-icon">📦</div>
                     <div class="card-info">
-                        <span class="card-title">Предложение</span>
-                        <span class="card-subtitle">Продам: Кукуруза, 1000т</span>
+                        <span class="card-title" data-i18n="dashboard.offer">Предложение</span>
+                        <span class="card-subtitle"><span data-i18n="dashboard.sell">Продам</span>: Кукуруза, 1000т</span>
                     </div>
                 </div>
             </div>
@@ -124,52 +160,42 @@
     <!-- How It Works -->
     <section class="how-it-works" id="how-it-works">
         <div class="container">
-            <div class="section-header">
-                <span class="section-label">Как работает ATAC</span>
-                <h2 class="section-title">Три роли — одна платформа</h2>
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-label" data-i18n="howItWorks.label">Как работает ATAC</span>
+                <h2 class="section-title" data-i18n="howItWorks.title">Три роли — одна платформа</h2>
             </div>
             <div class="roles-grid">
-                <div class="role-card">
+                <div class="role-card" data-aos="fade-up" data-aos-delay="100">
                     <div class="role-number">01</div>
                     <div class="role-icon">🤝</div>
-                    <h3 class="role-title">Агент</h3>
-                    <p class="role-description">
-                        Связываем продавца и покупателя напрямую. 
-                        Организуем переговоры, проверяем контрагентов, 
-                        сопровождаем сделку.
-                    </p>
+                    <h3 class="role-title" data-i18n="howItWorks.agent.title">Агент</h3>
+                    <p class="role-description" data-i18n="howItWorks.agent.desc">Связываем продавца и покупателя напрямую. Организуем переговоры, проверяем контрагентов, сопровождаем сделку.</p>
                     <ul class="role-features">
-                        <li>Проверка контрагентов</li>
-                        <li>Подготовка документов</li>
-                        <li>Юридическое сопровождение</li>
+                        <li data-i18n="howItWorks.agent.features.0">Проверка контрагентов</li>
+                        <li data-i18n="howItWorks.agent.features.1">Подготовка документов</li>
+                        <li data-i18n="howItWorks.agent.features.2">Юридическое сопровождение</li>
                     </ul>
                 </div>
-                <div class="role-card role-highlight">
+                <div class="role-card role-highlight" data-aos="fade-up" data-aos-delay="200">
                     <div class="role-number">02</div>
                     <div class="role-icon">📈</div>
-                    <h3 class="role-title">Трейдер</h3>
-                    <p class="role-description">
-                        Выкупаем товар у продавца и перепродаём покупателю. 
-                        Берём риски на себя, гарантируем оплату.
-                    </p>
+                    <h3 class="role-title" data-i18n="howItWorks.trader.title">Трейдер</h3>
+                    <p class="role-description" data-i18n="howItWorks.trader.desc">Выкупаем товар у продавца и перепродаём покупателю. Берём риски на себя, гарантируем оплату.</p>
                     <ul class="role-features">
-                        <li>Гарантия оплаты</li>
-                        <li>Работаем с отсрочкой</li>
-                        <li>Логистика под ключ</li>
+                        <li data-i18n="howItWorks.trader.features.0">Гарантия оплаты</li>
+                        <li data-i18n="howItWorks.trader.features.1">Работаем с отсрочкой</li>
+                        <li data-i18n="howItWorks.trader.features.2">Логистика под ключ</li>
                     </ul>
                 </div>
-                <div class="role-card">
+                <div class="role-card" data-aos="fade-up" data-aos-delay="300">
                     <div class="role-number">03</div>
                     <div class="role-icon">💼</div>
-                    <h3 class="role-title">Комиссионер</h3>
-                    <p class="role-description">
-                        Продаём товар от вашего имени. 
-                        Вы получаете деньги, мы — комиссию за результат.
-                    </p>
+                    <h3 class="role-title" data-i18n="howItWorks.commissioner.title">Комиссионер</h3>
+                    <p class="role-description" data-i18n="howItWorks.commissioner.desc">Продаём товар от вашего имени. Вы получаете деньги, мы — комиссию за результат.</p>
                     <ul class="role-features">
-                        <li>Продажа от вашего имени</li>
-                        <li>Комиссия только за сделку</li>
-                        <li>Прозрачная отчётность</li>
+                        <li data-i18n="howItWorks.commissioner.features.0">Продажа от вашего имени</li>
+                        <li data-i18n="howItWorks.commissioner.features.1">Комиссия только за сделку</li>
+                        <li data-i18n="howItWorks.commissioner.features.2">Прозрачная отчётность</li>
                     </ul>
                 </div>
             </div>
@@ -180,62 +206,58 @@
     <section class="for-sellers" id="for-sellers">
         <div class="container">
             <div class="split-layout">
-                <div class="split-content">
-                    <span class="section-label">Для продавцов</span>
-                    <h2 class="section-title">Выставили товар —<br>мы нашли покупателя</h2>
-                    <p class="section-description">
-                        Разместите предложение на платформе. ATAC анализирует базу 
-                        покупателей и подбирает подходящих контрагентов. 
-                        Среднее время до первого отклика — 4 часа.
-                    </p>
+                <div class="split-content" data-aos="fade-right">
+                    <span class="section-label" data-i18n="forSellers.label">Для продавцов</span>
+                    <h2 class="section-title" data-i18n="forSellers.title">Выставили товар —<br>мы нашли покупателя</h2>
+                    <p class="section-description" data-i18n="forSellers.desc">Разместите предложение на платформе. ATAC анализирует базу покупателей и подбирает подходящих контрагентов. Среднее время до первого отклика — 4 часа.</p>
                     <div class="feature-list">
-                        <div class="feature-item">
+                        <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
                             <div class="feature-check">✓</div>
                             <div class="feature-text">
-                                <strong>База проверенных покупателей</strong>
-                                <span>Только работающие элеваторы, переработчики, экспортёры</span>
+                                <strong data-i18n="forSellers.feature1">База проверенных покупателей</strong>
+                                <span data-i18n="forSellers.feature1Desc">Только работающие элеваторы, переработчики, экспортёры</span>
                             </div>
                         </div>
-                        <div class="feature-item">
+                        <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
                             <div class="feature-check">✓</div>
                             <div class="feature-text">
-                                <strong>Гарантия оплаты</strong>
-                                <span>Работаем с эскроу и банковскими гарантиями</span>
+                                <strong data-i18n="forSellers.feature2">Гарантия оплаты</strong>
+                                <span data-i18n="forSellers.feature2Desc">Работаем с эскроу и банковскими гарантиями</span>
                             </div>
                         </div>
-                        <div class="feature-item">
+                        <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
                             <div class="feature-check">✓</div>
                             <div class="feature-text">
-                                <strong>Логистика включена</strong>
-                                <span>Организуем доставку ж/д, авто, баржей</span>
+                                <strong data-i18n="forSellers.feature3">Логистика включена</strong>
+                                <span data-i18n="forSellers.feature3Desc">Организуем доставку ж/д, авто, баржей</span>
                             </div>
                         </div>
                     </div>
-                    <button class="btn btn-primary">Разместить товар</button>
+                    <button class="btn btn-primary" data-i18n="forSellers.cta">Разместить товар</button>
                 </div>
-                <div class="split-visual">
+                <div class="split-visual" data-aos="fade-left">
                     <div class="seller-flow">
-                        <div class="flow-step">
+                        <div class="flow-step" data-aos="fade-left" data-aos-delay="100">
                             <div class="flow-icon">1</div>
                             <div class="flow-content">
-                                <span class="flow-title">Размещаете товар</span>
-                                <span class="flow-desc">Указываете объём, цену, условия</span>
+                                <span class="flow-title" data-i18n="forSellers.step1">Размещаете товар</span>
+                                <span class="flow-desc" data-i18n="forSellers.step1Desc">Указываете объём, цену, условия</span>
                             </div>
                         </div>
                         <div class="flow-arrow">↓</div>
-                        <div class="flow-step">
+                        <div class="flow-step" data-aos="fade-left" data-aos-delay="200">
                             <div class="flow-icon">2</div>
                             <div class="flow-content">
-                                <span class="flow-title">ATAC ищет покупателя</span>
-                                <span class="flow-desc">Анализируем базу, звоним, договариваемся</span>
+                                <span class="flow-title" data-i18n="forSellers.step2">ATAC ищет покупателя</span>
+                                <span class="flow-desc" data-i18n="forSellers.step2Desc">Анализируем базу, звоним, договариваемся</span>
                             </div>
                         </div>
                         <div class="flow-arrow">↓</div>
-                        <div class="flow-step">
+                        <div class="flow-step" data-aos="fade-left" data-aos-delay="300">
                             <div class="flow-icon">3</div>
                             <div class="flow-content">
-                                <span class="flow-title">Заключаем сделку</span>
-                                <span class="flow-desc">Вы получаете деньги, мы — комиссию</span>
+                                <span class="flow-title" data-i18n="forSellers.step3">Заключаем сделку</span>
+                                <span class="flow-desc" data-i18n="forSellers.step3Desc">Вы получаете деньги, мы — комиссию</span>
                             </div>
                         </div>
                     </div>
@@ -248,72 +270,71 @@
     <section class="for-buyers" id="for-buyers">
         <div class="container">
             <div class="split-layout split-reverse">
-                <div class="split-content">
-                    <span class="section-label">Для покупателей</span>
-                    <h2 class="section-title">Кинули заявку —<br>мы нашли товар</h2>
-                    <p class="section-description">
-                        Опишите, что ищете: культура, объём, спецификация, 
-                        география поставки. ATAC сканирует рынок и предлагает 
-                        варианты с проверенных хозяйств.
-                    </p>
+                <div class="split-content" data-aos="fade-left">
+                    <span class="section-label" data-i18n="forBuyers.label">Для покупателей</span>
+                    <h2 class="section-title" data-i18n="forBuyers.title">Кинули заявку —<br>мы нашли товар</h2>
+                    <p class="section-description" data-i18n="forBuyers.desc">Опишите, что ищете: культура, объём, спецификация, география поставки. ATAC сканирует рынок и предлагает варианты с проверенных хозяйств.</p>
                     <div class="feature-list">
-                        <div class="feature-item">
+                        <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
                             <div class="feature-check">✓</div>
                             <div class="feature-text">
-                                <strong>Проверка качества</strong>
-                                <span>Лабораторный анализ перед отгрузкой</span>
+                                <strong data-i18n="forBuyers.feature1">Проверка качества</strong>
+                                <span data-i18n="forBuyers.feature1Desc">Лабораторный анализ перед отгрузкой</span>
                             </div>
                         </div>
-                        <div class="feature-item">
+                        <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
                             <div class="feature-check">✓</div>
                             <div class="feature-text">
-                                <strong>Гибкие условия</strong>
-                                <span>Отсрочка платежа, частичные поставки</span>
+                                <strong data-i18n="forBuyers.feature2">Гибкие условия</strong>
+                                <span data-i18n="forBuyers.feature2Desc">Отсрочка платежа, частичные поставки</span>
                             </div>
                         </div>
-                        <div class="feature-item">
+                        <div class="feature-item" data-aos="fade-up" data-aos-delay="300">
                             <div class="feature-check">✓</div>
                             <div class="feature-text">
-                                <strong>Страхование рисков</strong>
-                                <span>Гарантируем поставку или возвращаем деньги</span>
+                                <strong data-i18n="forBuyers.feature3">Страхование рисков</strong>
+                                <span data-i18n="forBuyers.feature3Desc">Гарантируем поставку или возвращаем деньги</span>
                             </div>
                         </div>
                     </div>
-                    <button class="btn btn-primary">Оставить заявку</button>
+                    <button class="btn btn-primary" data-i18n="forBuyers.cta">Оставить заявку</button>
                 </div>
-                <div class="split-visual">
-                    <div class="request-form">
+                <div class="split-visual" data-aos="fade-right">
+                    <div class="request-form floating-slow">
                         <div class="form-header">
-                            <span class="form-title">Новая заявка</span>
+                            <span class="form-title" data-i18n="forBuyers.formTitle">Новая заявка</span>
                             <span class="form-id">#REQ-2026-0891</span>
                         </div>
                         <div class="form-body">
                             <div class="form-field">
-                                <label>Культура</label>
+                                <label data-i18n="forBuyers.formCrop">Культура</label>
                                 <div class="form-input">Ячмень фуражный</div>
                             </div>
                             <div class="form-row">
                                 <div class="form-field">
-                                    <label>Объём</label>
+                                    <label data-i18n="forBuyers.formVolume">Объём</label>
                                     <div class="form-input">300 тонн</div>
                                 </div>
                                 <div class="form-field">
-                                    <label>Бюджет</label>
+                                    <label data-i18n="forBuyers.formBudget">Бюджет</label>
                                     <div class="form-input">до ₴8,500/т</div>
                                 </div>
                             </div>
                             <div class="form-field">
-                                <label>Регион поставки</label>
+                                <label data-i18n="forBuyers.formRegion">Регион поставки</label>
                                 <div class="form-input">Одесская обл., порт Южный</div>
                             </div>
                             <div class="form-field">
-                                <label>Требования к качеству</label>
+                                <label data-i18n="forBuyers.formQuality">Требования к качеству</label>
                                 <div class="form-input form-textarea">Влажность до 14%, сорность до 2%</div>
                             </div>
                         </div>
                         <div class="form-status">
-                            <span class="status-badge status-search">🔍 Идёт поиск</span>
-                            <span class="status-time">Найдено 4 предложения</span>
+                            <span class="status-badge status-search">
+                                <span class="search-animation">🔍</span>
+                                <span data-i18n="forBuyers.statusSearch">Идёт поиск</span>
+                            </span>
+                            <span class="status-time"><span data-i18n="forBuyers.foundOffers">Найдено предложений</span>: 4</span>
                         </div>
                     </div>
                 </div>
@@ -321,64 +342,123 @@
         </div>
     </section>
 
-    <!-- Deals -->
+    <!-- Deals Section -->
     <section class="deals" id="deals">
         <div class="container">
-            <div class="section-header section-center">
-                <span class="section-label">Активные сделки</span>
-                <h2 class="section-title">Реальные контракты в работе</h2>
+            <div class="section-header section-center" data-aos="fade-up">
+                <span class="section-label" data-i18n="deals.label">Активные сделки</span>
+                <h2 class="section-title" data-i18n="deals.title">Реальные контракты в работе</h2>
             </div>
-            <div class="deals-table">
-                <div class="table-header">
-                    <span>Сделка</span>
-                    <span>Товар</span>
-                    <span>Объём</span>
-                    <span>Сумма</span>
-                    <span>Статус</span>
-                </div>
-                <div class="table-row">
-                    <div class="deal-info">
-                        <span class="deal-hash">#AT-2026-0441</span>
-                        <span class="deal-date">28.04.2026</span>
+
+            <!-- Chart -->
+            <div class="chart-container" data-aos="fade-up" data-aos-delay="100">
+                <h3 class="chart-title" data-i18n="deals.chartTitle">Динамика сделок</h3>
+                <canvas id="dealsChart"></canvas>
+            </div>
+
+            <!-- Filters -->
+            <div class="deals-filters" data-aos="fade-up" data-aos-delay="200">
+                <button class="filter-btn active" data-filter="all" data-i18n="deals.filterAll">Все</button>
+                <button class="filter-btn" data-filter="completed" data-i18n="deals.filterCompleted">Завершены</button>
+                <button class="filter-btn" data-filter="active" data-i18n="deals.filterActive">В работе</button>
+                <button class="filter-btn" data-filter="delivery" data-i18n="deals.filterDelivery">Доставка</button>
+                <button class="filter-btn" data-filter="negotiation" data-i18n="deals.filterNegotiation">Переговоры</button>
+            </div>
+
+            <!-- Deals Table -->
+            <div class="deals-table-container" data-aos="fade-up" data-aos-delay="300">
+                <div class="deals-table">
+                    <div class="table-header">
+                        <span data-i18n="deals.tableDeal">Сделка</span>
+                        <span data-i18n="deals.tableProduct">Товар</span>
+                        <span data-i18n="deals.tableVolume">Объём</span>
+                        <span data-i18n="deals.tableSum">Сумма</span>
+                        <span data-i18n="deals.tableStatus">Статус</span>
                     </div>
-                    <span class="deal-product">Пшеница 3 класс</span>
-                    <span class="deal-volume">1,200 т</span>
-                    <span class="deal-sum">₴31,200,000</span>
-                    <span class="deal-status status-completed">✓ Завершена</span>
-                </div>
-                <div class="table-row">
-                    <div class="deal-info">
-                        <span class="deal-hash">#AT-2026-0442</span>
-                        <span class="deal-date">29.04.2026</span>
+                    <div class="table-body" id="dealsTableBody">
+                        <div class="table-row" data-status="completed">
+                            <div class="deal-info">
+                                <span class="deal-hash">#AT-2026-0441</span>
+                                <span class="deal-date">28.04.2026</span>
+                            </div>
+                            <span class="deal-product">Пшеница 3 класс</span>
+                            <span class="deal-volume">1,200 т</span>
+                            <span class="deal-sum">₴31,200,000</span>
+                            <span class="deal-status status-completed">
+                                <span class="status-dot"></span>
+                                <span data-i18n="deals.statusCompleted">Завершена</span>
+                            </span>
+                        </div>
+                        <div class="table-row" data-status="active">
+                            <div class="deal-info">
+                                <span class="deal-hash">#AT-2026-0442</span>
+                                <span class="deal-date">29.04.2026</span>
+                            </div>
+                            <span class="deal-product">Кукуруза</span>
+                            <span class="deal-volume">800 т</span>
+                            <span class="deal-sum">₴18,400,000</span>
+                            <span class="deal-status status-progress">
+                                <span class="status-pulse"></span>
+                                <span data-i18n="deals.statusActive">В работе</span>
+                            </span>
+                        </div>
+                        <div class="table-row" data-status="delivery">
+                            <div class="deal-info">
+                                <span class="deal-hash">#AT-2026-0443</span>
+                                <span class="deal-date">29.04.2026</span>
+                            </div>
+                            <span class="deal-product">Соевый шрот</span>
+                            <span class="deal-volume">450 т</span>
+                            <span class="deal-sum">₴12,150,000</span>
+                            <span class="deal-status status-delivery">
+                                <span class="status-dot"></span>
+                                <span data-i18n="deals.statusDelivery">Доставка</span>
+                            </span>
+                        </div>
+                        <div class="table-row" data-status="negotiation">
+                            <div class="deal-info">
+                                <span class="deal-hash">#AT-2026-0444</span>
+                                <span class="deal-date">30.04.2026</span>
+                            </div>
+                            <span class="deal-product">Подсолнечник</span>
+                            <span class="deal-volume">2,000 т</span>
+                            <span class="deal-sum">₴42,000,000</span>
+                            <span class="deal-status status-negotiation">
+                                <span class="status-dot"></span>
+                                <span data-i18n="deals.statusNegotiation">Переговоры</span>
+                            </span>
+                        </div>
+                        <div class="table-row" data-status="completed">
+                            <div class="deal-info">
+                                <span class="deal-hash">#AT-2026-0440</span>
+                                <span class="deal-date">27.04.2026</span>
+                            </div>
+                            <span class="deal-product">Ячмень фуражный</span>
+                            <span class="deal-volume">600 т</span>
+                            <span class="deal-sum">₴10,200,000</span>
+                            <span class="deal-status status-completed">
+                                <span class="status-dot"></span>
+                                <span data-i18n="deals.statusCompleted">Завершена</span>
+                            </span>
+                        </div>
+                        <div class="table-row" data-status="active">
+                            <div class="deal-info">
+                                <span class="deal-hash">#AT-2026-0445</span>
+                                <span class="deal-date">30.04.2026</span>
+                            </div>
+                            <span class="deal-product">Рапс</span>
+                            <span class="deal-volume">350 т</span>
+                            <span class="deal-sum">₴9,450,000</span>
+                            <span class="deal-status status-progress">
+                                <span class="status-pulse"></span>
+                                <span data-i18n="deals.statusActive">В работе</span>
+                            </span>
+                        </div>
                     </div>
-                    <span class="deal-product">Кукуруза</span>
-                    <span class="deal-volume">800 т</span>
-                    <span class="deal-sum">₴18,400,000</span>
-                    <span class="deal-status status-progress">● В работе</span>
-                </div>
-                <div class="table-row">
-                    <div class="deal-info">
-                        <span class="deal-hash">#AT-2026-0443</span>
-                        <span class="deal-date">29.04.2026</span>
-                    </div>
-                    <span class="deal-product">Соевый шрот</span>
-                    <span class="deal-volume">450 т</span>
-                    <span class="deal-sum">₴12,150,000</span>
-                    <span class="deal-status status-delivery">🚚 Доставка</span>
-                </div>
-                <div class="table-row">
-                    <div class="deal-info">
-                        <span class="deal-hash">#AT-2026-0444</span>
-                        <span class="deal-date">30.04.2026</span>
-                    </div>
-                    <span class="deal-product">Подсолнечник</span>
-                    <span class="deal-volume">2,000 т</span>
-                    <span class="deal-sum">₴42,000,000</span>
-                    <span class="deal-status status-negotiation">○ Переговоры</span>
                 </div>
             </div>
-            <div class="deals-cta">
-                <button class="btn btn-secondary">Смотреть все сделки</button>
+            <div class="deals-cta" data-aos="fade-up">
+                <button class="btn btn-secondary" data-i18n="deals.cta">Смотреть все сделки</button>
             </div>
         </div>
     </section>
@@ -386,17 +466,14 @@
     <!-- CTA -->
     <section class="cta-section">
         <div class="container">
-            <div class="cta-box">
+            <div class="cta-box" data-aos="zoom-in">
                 <div class="cta-content">
-                    <h2 class="cta-title">Начните сделку сегодня</h2>
-                    <p class="cta-description">
-                        Разместите предложение или заявку — ATAC подберёт 
-                        контрагента и организует сделку под ключ.
-                    </p>
+                    <h2 class="cta-title" data-i18n="cta.title">Начните сделку сегодня</h2>
+                    <p class="cta-description" data-i18n="cta.desc">Разместите предложение или заявку — ATAC подберёт контрагента и организует сделку под ключ.</p>
                 </div>
                 <div class="cta-actions">
-                    <button class="btn btn-large btn-white">Разместить товар</button>
-                    <button class="btn btn-large btn-outline-white">Найти товар</button>
+                    <button class="btn btn-large btn-white" data-i18n="cta.ctaOffer">Разместить товар</button>
+                    <button class="btn btn-large btn-outline-white" data-i18n="cta.ctaFind">Найти товар</button>
                 </div>
             </div>
         </div>
@@ -408,29 +485,25 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <span class="logo-mark">ATAC</span>
-                    <p class="footer-tagline">Agents Traders and Commissions</p>
-                    <p class="footer-description">
-                        Промышленная торговая платформа. 
-                        Работаем как агент, трейдер и комиссионер 
-                        на рынке зерна, масличных и сельхозоборудования.
-                    </p>
+                    <p class="footer-tagline" data-i18n="footer.tagline">Agents Traders and Commissions</p>
+                    <p class="footer-description" data-i18n="footer.desc">Промышленная торговая платформа. Работаем как агент, трейдер и комиссионер на рынке зерна, масличных и сельхозоборудования.</p>
                 </div>
                 <div class="footer-links">
-                    <h4>Продавцам</h4>
-                    <a href="#">Разместить товар</a>
-                    <a href="#">Как это работает</a>
+                    <h4 data-i18n="footer.forSellers">Продавцам</h4>
+                    <a href="#" data-i18n="forSellers.cta">Разместить товар</a>
+                    <a href="#how-it-works" data-i18n="nav.howItWorks">Как это работает</a>
                     <a href="#">Тарифы</a>
                     <a href="#">Документы</a>
                 </div>
                 <div class="footer-links">
-                    <h4>Покупателям</h4>
-                    <a href="#">Оставить заявку</a>
+                    <h4 data-i18n="footer.forBuyers">Покупателям</h4>
+                    <a href="#" data-i18n="forBuyers.cta">Оставить заявку</a>
                     <a href="#">Каталог поставщиков</a>
                     <a href="#">Условия поставки</a>
                     <a href="#">Логистика</a>
                 </div>
                 <div class="footer-links">
-                    <h4>Компания</h4>
+                    <h4 data-i18n="footer.company">Компания</h4>
                     <a href="#">О ATAC</a>
                     <a href="#">Контакты</a>
                     <a href="#">Вакансии</a>
@@ -438,7 +511,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>© 2026 ATAC. Все права защищены.</p>
+                <p>© 2026 ATAC. <span data-i18n="footer.rights">Все права защищены</span>.</p>
                 <div class="footer-legal">
                     <a href="#">Политика конфиденциальности</a>
                     <a href="#">Условия использования</a>
@@ -447,27 +520,6 @@
         </div>
     </footer>
 
-    <script>
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // Animate progress bar on load
-        window.addEventListener('load', () => {
-            const progressFill = document.querySelector('.progress-fill');
-            if (progressFill) {
-                setTimeout(() => {
-                    progressFill.style.width = '75%';
-                }, 500);
-            }
-        });
-    </script>
+    <script src="app.js?v=2"></script>
 </body>
 </html>
