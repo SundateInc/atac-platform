@@ -9,8 +9,12 @@ const i18n = {
 
     async loadLanguage(lang) {
         try {
-            const response = await fetch(`i18n/${lang}.json`);
+            console.log(`Loading language: ${lang}`);
+            const basePath = window.location.pathname.includes('/atac-platform') ? '/atac-platform' : '';
+            const response = await fetch(`${basePath}/i18n/${lang}.json`);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
             this.translations[lang] = await response.json();
+            console.log(`Language ${lang} loaded successfully`);
             return this.translations[lang];
         } catch (error) {
             console.error(`Failed to load language ${lang}:`, error);
@@ -19,6 +23,7 @@ const i18n = {
     },
 
     async setLanguage(lang) {
+        console.log(`Setting language to: ${lang}`);
         if (!this.translations[lang]) {
             await this.loadLanguage(lang);
         }
@@ -29,15 +34,22 @@ const i18n = {
         document.querySelectorAll('.lang-btn').forEach(btn => {
             btn.classList.toggle('active', btn.dataset.lang === lang);
         });
+        console.log(`Language switched to: ${lang}`);
     },
 
     updatePageContent() {
         const t = this.translations[this.currentLang];
-        if (!t) return;
+        if (!t) {
+            console.warn(`No translations for ${this.currentLang}`);
+            return;
+        }
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.dataset.i18n;
             const value = this.getNestedValue(t, key);
-            if (value) el.textContent = value;
+            if (value) {
+                el.textContent = value;
+                console.log(`Updated [${key}] = ${value}`);
+            }
         });
         if (window.dealsChart) this.updateChartLabels();
     },
@@ -230,8 +242,16 @@ function initProgressBar() {
 // Language Switcher
 // ====================
 function initLanguageSwitcher() {
-    document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => i18n.setLanguage(btn.dataset.lang));
+    const buttons = document.querySelectorAll('.lang-btn');
+    console.log(`Found ${buttons.length} language buttons`);
+    
+    buttons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const lang = btn.dataset.lang;
+            console.log(`Language button clicked: ${lang}`);
+            i18n.setLanguage(lang);
+        });
     });
 }
 
@@ -240,8 +260,19 @@ function initLanguageSwitcher() {
 // ====================
 document.addEventListener('DOMContentLoaded', async () => {
     AOS.init({ duration: 800, once: true, offset: 100, easing: 'ease-out-cubic' });
+    
+    // Load all languages
+    console.log('Preloading all languages...');
+    await Promise.all([
+        i18n.loadLanguage('ru'),
+        i18n.loadLanguage('uk'),
+        i18n.loadLanguage('en')
+    ]);
+    
     const savedLang = localStorage.getItem('atac-language') || 'ru';
+    console.log(`Setting initial language: ${savedLang}`);
     await i18n.setLanguage(savedLang);
+    
     initChart();
     initDealsFilter();
     initMobileMenu();
@@ -250,6 +281,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     initProgressBar();
     initLanguageSwitcher();
     setTimeout(animateCounters, 500);
+    
+    // Show language loaded notification
+    console.log('ATAC Platform loaded. Languages available: RU, UA, EN');
 });
 
 // Ripple effect
