@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATAC — Agents Traders and Commissions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-mark">ATAC</span>
+            </a>
+            <nav class="nav">
+                <a href="#how-it-works" class="nav-link">Как работает</a>
+                <a href="#for-sellers" class="nav-link">Продавцам</a>
+                <a href="#for-buyers" class="nav-link">Покупателям</a>
+                <a href="#deals" class="nav-link">Сделки</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn btn-ghost">Войти</button>
+                <button class="btn btn-primary">Начать сделку</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-indicator"></span>
+                    Промышленная торговля
+                </div>
+                <h1 class="hero-title">
+                    ATAC находит<br>
+                    <span class="text-accent">покупателей</span> для вашего<br>
+                    товара
+                </h1>
+                <p class="hero-description">
+                    Мы работаем как агент, трейдер и комиссионер. Выставляете товар — 
+                    мы находим покупателя. Ищете товар — мы находим поставщика.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">₴2.4B+</span>
+                        <span class="stat-label">Оборот сделок</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">340+</span>
+                        <span class="stat-label">Активных контрактов</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">48ч</span>
+                        <span class="stat-label">Среднее время сделки</span>
+                    </div>
+                </div>
+                <div class="hero-cta">
+                    <button class="btn btn-large btn-primary">
+                        Разместить предложение
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4.167 10h11.666m0 0L10 4.167M15.833 10L10 15.833" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button class="btn btn-large btn-secondary">
+                        Найти товар
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <span class="card-status status-active">Активная сделка</span>
+                        <span class="card-id">#AT-2026-0442</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="deal-item">
+                            <span class="deal-label">Товар</span>
+                            <span class="deal-value">Пшеница 3 класс, 500т</span>
+                        </div>
+                        <div class="deal-row">
+                            <div class="deal-item">
+                                <span class="deal-label">Продавец</span>
+                                <span class="deal-value">АгроХолдинг Восток</span>
+                            </div>
+                            <div class="deal-item">
+                                <span class="deal-label">Покупатель</span>
+                                <span class="deal-value">Элеваторы Юг</span>
+                            </div>
+                        </div>
+                        <div class="deal-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <span class="progress-text">Этап: Доставка</span>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="deal-amount">₴14,250,000</span>
+                        <span class="deal-commission">Комиссия ATAC: 2.5%</span>
+                    </div>
+                </div>
+                <div class="floating-card card-buyer">
+                    <div class="card-icon">📋</div>
+                    <div class="card-info">
+                        <span class="card-title">Новая заявка</span>
+                        <span class="card-subtitle">Ищу: Соевый шрот, 200т</span>
+                    </div>
+                </div>
+                <div class="floating-card card-seller">
+                    <div class="card-icon">📦</div>
+                    <div class="card-info">
+                        <span class="card-title">Предложение</span>
+                        <span class="card-subtitle">Продам: Кукуруза, 1000т</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Как работает ATAC</span>
+                <h2 class="section-title">Три роли — одна платформа</h2>
+            </div>
+            <div class="roles-grid">
+                <div class="role-card">
+                    <div class="role-number">01</div>
+                    <div class="role-icon">🤝</div>
+                    <h3 class="role-title">Агент</h3>
+                    <p class="role-description">
+                        Связываем продавца и покупателя напрямую. 
+                        Организуем переговоры, проверяем контрагентов, 
+                        сопровождаем сделку.
+                    </p>
+                    <ul class="role-features">
+                        <li>Проверка контрагентов</li>
+                        <li>Подготовка документов</li>
+                        <li>Юридическое сопровождение</li>
+                    </ul>
+                </div>
+                <div class="role-card role-highlight">
+                    <div class="role-number">02</div>
+                    <div class="role-icon">📈</div>
+                    <h3 class="role-title">Трейдер</h3>
+                    <p class="role-description">
+                        Выкупаем товар у продавца и перепродаём покупателю. 
+                        Берём риски на себя, гарантируем оплату.
+                    </p>
+                    <ul class="role-features">
+                        <li>Гарантия оплаты</li>
+                        <li>Работаем с отсрочкой</li>
+                        <li>Логистика под ключ</li>
+                    </ul>
+                </div>
+                <div class="role-card">
+                    <div class="role-number">03</div>
+                    <div class="role-icon">💼</div>
+                    <h3 class="role-title">Комиссионер</h3>
+                    <p class="role-description">
+                        Продаём товар от вашего имени. 
+                        Вы получаете деньги, мы — комиссию за результат.
+                    </p>
+                    <ul class="role-features">
+                        <li>Продажа от вашего имени</li>
+                        <li>Комиссия только за сделку</li>
+                        <li>Прозрачная отчётность</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Sellers -->
+    <section class="for-sellers" id="for-sellers">
+        <div class="container">
+            <div class="split-layout">
+                <div class="split-content">
+                    <span class="section-label">Для продавцов</span>
+                    <h2 class="section-title">Выставили товар —<br>мы нашли покупателя</h2>
+                    <p class="section-description">
+                        Разместите предложение на платформе. ATAC анализирует базу 
+                        покупателей и подбирает подходящих контрагентов. 
+                        Среднее время до первого отклика — 4 часа.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div class="feature-text">
+                                <strong>База проверенных покупателей</strong>
+                                <span>Только работающие элеваторы, переработчики, экспортёры</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div class="feature-text">
+                                <strong>Гарантия оплаты</strong>
+                                <span>Работаем с эскроу и банковскими гарантиями</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div class="feature-text">
+                                <strong>Логистика включена</strong>
+                                <span>Организуем доставку ж/д, авто, баржей</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">Разместить товар</button>
+                </div>
+                <div class="split-visual">
+                    <div class="seller-flow">
+                        <div class="flow-step">
+                            <div class="flow-icon">1</div>
+                            <div class="flow-content">
+                                <span class="flow-title">Размещаете товар</span>
+                                <span class="flow-desc">Указываете объём, цену, условия</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">2</div>
+                            <div class="flow-content">
+                                <span class="flow-title">ATAC ищет покупателя</span>
+                                <span class="flow-desc">Анализируем базу, звоним, договариваемся</span>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">3</div>
+                            <div class="flow-content">
+                                <span class="flow-title">Заключаем сделку</span>
+                                <span class="flow-desc">Вы получаете деньги, мы — комиссию</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- For Buyers -->
+    <section class="for-buyers" id="for-buyers">
+        <div class="container">
+            <div class="split-layout split-reverse">
+                <div class="split-content">
+                    <span class="section-label">Для покупателей</span>
+                    <h2 class="section-title">Кинули заявку —<br>мы нашли товар</h2>
+                    <p class="section-description">
+                        Опишите, что ищете: культура, объём, спецификация, 
+                        география поставки. ATAC сканирует рынок и предлагает 
+                        варианты с проверенных хозяйств.
+                    </p>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div class="feature-text">
+                                <strong>Проверка качества</strong>
+                                <span>Лабораторный анализ перед отгрузкой</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div class="feature-text">
+                                <strong>Гибкие условия</strong>
+                                <span>Отсрочка платежа, частичные поставки</span>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-check">✓</div>
+                            <div class="feature-text">
+                                <strong>Страхование рисков</strong>
+                                <span>Гарантируем поставку или возвращаем деньги</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">Оставить заявку</button>
+                </div>
+                <div class="split-visual">
+                    <div class="request-form">
+                        <div class="form-header">
+                            <span class="form-title">Новая заявка</span>
+                            <span class="form-id">#REQ-2026-0891</span>
+                        </div>
+                        <div class="form-body">
+                            <div class="form-field">
+                                <label>Культура</label>
+                                <div class="form-input">Ячмень фуражный</div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-field">
+                                    <label>Объём</label>
+                                    <div class="form-input">300 тонн</div>
+                                </div>
+                                <div class="form-field">
+                                    <label>Бюджет</label>
+                                    <div class="form-input">до ₴8,500/т</div>
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label>Регион поставки</label>
+                                <div class="form-input">Одесская обл., порт Южный</div>
+                            </div>
+                            <div class="form-field">
+                                <label>Требования к качеству</label>
+                                <div class="form-input form-textarea">Влажность до 14%, сорность до 2%</div>
+                            </div>
+                        </div>
+                        <div class="form-status">
+                            <span class="status-badge status-search">🔍 Идёт поиск</span>
+                            <span class="status-time">Найдено 4 предложения</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals -->
+    <section class="deals" id="deals">
+        <div class="container">
+            <div class="section-header section-center">
+                <span class="section-label">Активные сделки</span>
+                <h2 class="section-title">Реальные контракты в работе</h2>
+            </div>
+            <div class="deals-table">
+                <div class="table-header">
+                    <span>Сделка</span>
+                    <span>Товар</span>
+                    <span>Объём</span>
+                    <span>Сумма</span>
+                    <span>Статус</span>
+                </div>
+                <div class="table-row">
+                    <div class="deal-info">
+                        <span class="deal-hash">#AT-2026-0441</span>
+                        <span class="deal-date">28.04.2026</span>
+                    </div>
+                    <span class="deal-product">Пшеница 3 класс</span>
+                    <span class="deal-volume">1,200 т</span>
+                    <span class="deal-sum">₴31,200,000</span>
+                    <span class="deal-status status-completed">✓ Завершена</span>
+                </div>
+                <div class="table-row">
+                    <div class="deal-info">
+                        <span class="deal-hash">#AT-2026-0442</span>
+                        <span class="deal-date">29.04.2026</span>
+                    </div>
+                    <span class="deal-product">Кукуруза</span>
+                    <span class="deal-volume">800 т</span>
+                    <span class="deal-sum">₴18,400,000</span>
+                    <span class="deal-status status-progress">● В работе</span>
+                </div>
+                <div class="table-row">
+                    <div class="deal-info">
+                        <span class="deal-hash">#AT-2026-0443</span>
+                        <span class="deal-date">29.04.2026</span>
+                    </div>
+                    <span class="deal-product">Соевый шрот</span>
+                    <span class="deal-volume">450 т</span>
+                    <span class="deal-sum">₴12,150,000</span>
+                    <span class="deal-status status-delivery">🚚 Доставка</span>
+                </div>
+                <div class="table-row">
+                    <div class="deal-info">
+                        <span class="deal-hash">#AT-2026-0444</span>
+                        <span class="deal-date">30.04.2026</span>
+                    </div>
+                    <span class="deal-product">Подсолнечник</span>
+                    <span class="deal-volume">2,000 т</span>
+                    <span class="deal-sum">₴42,000,000</span>
+                    <span class="deal-status status-negotiation">○ Переговоры</span>
+                </div>
+            </div>
+            <div class="deals-cta">
+                <button class="btn btn-secondary">Смотреть все сделки</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <div class="cta-content">
+                    <h2 class="cta-title">Начните сделку сегодня</h2>
+                    <p class="cta-description">
+                        Разместите предложение или заявку — ATAC подберёт 
+                        контрагента и организует сделку под ключ.
+                    </p>
+                </div>
+                <div class="cta-actions">
+                    <button class="btn btn-large btn-white">Разместить товар</button>
+                    <button class="btn btn-large btn-outline-white">Найти товар</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-mark">ATAC</span>
+                    <p class="footer-tagline">Agents Traders and Commissions</p>
+                    <p class="footer-description">
+                        Промышленная торговая платформа. 
+                        Работаем как агент, трейдер и комиссионер 
+                        на рынке зерна, масличных и сельхозоборудования.
+                    </p>
+                </div>
+                <div class="footer-links">
+                    <h4>Продавцам</h4>
+                    <a href="#">Разместить товар</a>
+                    <a href="#">Как это работает</a>
+                    <a href="#">Тарифы</a>
+                    <a href="#">Документы</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Покупателям</h4>
+                    <a href="#">Оставить заявку</a>
+                    <a href="#">Каталог поставщиков</a>
+                    <a href="#">Условия поставки</a>
+                    <a href="#">Логистика</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Компания</h4>
+                    <a href="#">О ATAC</a>
+                    <a href="#">Контакты</a>
+                    <a href="#">Вакансии</a>
+                    <a href="#">Пресс-центр</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 ATAC. Все права защищены.</p>
+                <div class="footer-legal">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animate progress bar on load
+        window.addEventListener('load', () => {
+            const progressFill = document.querySelector('.progress-fill');
+            if (progressFill) {
+                setTimeout(() => {
+                    progressFill.style.width = '75%';
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>
